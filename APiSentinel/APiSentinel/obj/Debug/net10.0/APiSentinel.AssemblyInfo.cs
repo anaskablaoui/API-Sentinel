@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("APiSentinel")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+94c001a766a20340d4192e6d07a2e1f8322a2a30")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0acdc22cb66014c3efcfe7eadb7fbed7c436c55c")]
 [assembly: System.Reflection.AssemblyProductAttribute("APiSentinel")]
 [assembly: System.Reflection.AssemblyTitleAttribute("APiSentinel")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

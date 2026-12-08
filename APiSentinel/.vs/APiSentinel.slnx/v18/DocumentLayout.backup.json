@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "D:\\API-Sentinel\\APiSentinel\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\API-Sentinel\\APiSentinel\\APiSentinel\\Controllers\\ProjectsController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:APiSentinel\\Controllers\\ProjectsController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\API-Sentinel\\APiSentinel\\APiSentinel\\Controllers\\AppEnvironmentsController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:APiSentinel\\Controllers\\AppEnvironmentsController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -51,6 +55,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "ProjectsController.cs",
+              "DocumentMoniker": "D:\\API-Sentinel\\APiSentinel\\APiSentinel\\Controllers\\ProjectsController.cs",
+              "RelativeDocumentMoniker": "APiSentinel\\Controllers\\ProjectsController.cs",
+              "ToolTip": "D:\\API-Sentinel\\APiSentinel\\APiSentinel\\Controllers\\ProjectsController.cs",
+              "RelativeToolTip": "APiSentinel\\Controllers\\ProjectsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T09:46:30.016Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "AppEnvironmentsController.cs",
               "DocumentMoniker": "D:\\API-Sentinel\\APiSentinel\\APiSentinel\\Controllers\\AppEnvironmentsController.cs",
               "RelativeDocumentMoniker": "APiSentinel\\Controllers\\AppEnvironmentsController.cs",
@@ -63,7 +80,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\API-Sentinel\\APiSentinel\\APiSentinel\\Program.cs",
               "RelativeDocumentMoniker": "APiSentinel\\Program.cs",
@@ -76,7 +93,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "AccountsController.cs",
               "DocumentMoniker": "D:\\API-Sentinel\\APiSentinel\\APiSentinel\\Controllers\\AccountsController.cs",
               "RelativeDocumentMoniker": "APiSentinel\\Controllers\\AccountsController.cs",
@@ -89,7 +106,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "AppEnvironment.cs",
               "DocumentMoniker": "D:\\API-Sentinel\\APiSentinel\\APiSentinel\\Models\\AppEnvironment.cs",
               "RelativeDocumentMoniker": "APiSentinel\\Models\\AppEnvironment.cs",
@@ -101,7 +118,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "Api.cs",
               "DocumentMoniker": "D:\\API-Sentinel\\APiSentinel\\APiSentinel\\Models\\Api.cs",
               "RelativeDocumentMoniker": "APiSentinel\\Models\\Api.cs",
@@ -113,7 +130,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "ApiMonitoringContext.cs",
               "DocumentMoniker": "D:\\API-Sentinel\\APiSentinel\\APiSentinel\\Data\\ApiMonitoringContext.cs",
               "RelativeDocumentMoniker": "APiSentinel\\Data\\ApiMonitoringContext.cs",
@@ -125,7 +142,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "APiSentinel",
               "DocumentMoniker": "D:\\API-Sentinel\\APiSentinel\\APiSentinel\\APiSentinel.csproj",
               "RelativeDocumentMoniker": "APiSentinel\\APiSentinel.csproj",
@@ -136,7 +153,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "APiSentinel.csproj",
               "DocumentMoniker": "D:\\API-Sentinel\\APiSentinel\\APiSentinel\\APiSentinel.csproj",
               "RelativeDocumentMoniker": "APiSentinel\\APiSentinel.csproj",
@@ -148,7 +165,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "appsettings.json",
               "DocumentMoniker": "D:\\API-Sentinel\\APiSentinel\\APiSentinel\\appsettings.json",
               "RelativeDocumentMoniker": "APiSentinel\\appsettings.json",
