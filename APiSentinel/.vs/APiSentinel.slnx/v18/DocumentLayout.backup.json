@@ -1,0 +1,118 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\ApiSentinel\\APiSentinel\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{066A27EE-3B42-31D7-BF26-A5CA171F19C8}|APiSentinel\\APiSentinel.csproj|d:\\apisentinel\\apisentinel\\apisentinel\\models\\appenvironment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{066A27EE-3B42-31D7-BF26-A5CA171F19C8}|APiSentinel\\APiSentinel.csproj|solutionrelative:apisentinel\\models\\appenvironment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{066A27EE-3B42-31D7-BF26-A5CA171F19C8}|APiSentinel\\APiSentinel.csproj|d:\\apisentinel\\apisentinel\\apisentinel\\data\\apimonitoringcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{066A27EE-3B42-31D7-BF26-A5CA171F19C8}|APiSentinel\\APiSentinel.csproj|solutionrelative:apisentinel\\data\\apimonitoringcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{066A27EE-3B42-31D7-BF26-A5CA171F19C8}|APiSentinel\\APiSentinel.csproj|d:\\apisentinel\\apisentinel\\apisentinel\\models\\api.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{066A27EE-3B42-31D7-BF26-A5CA171F19C8}|APiSentinel\\APiSentinel.csproj|solutionrelative:apisentinel\\models\\api.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{066A27EE-3B42-31D7-BF26-A5CA171F19C8}|APiSentinel\\APiSentinel.csproj|d:\\apisentinel\\apisentinel\\apisentinel\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{066A27EE-3B42-31D7-BF26-A5CA171F19C8}|APiSentinel\\APiSentinel.csproj|solutionrelative:apisentinel\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{066A27EE-3B42-31D7-BF26-A5CA171F19C8}|APiSentinel\\APiSentinel.csproj|d:\\apisentinel\\apisentinel\\apisentinel\\apisentinel.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{066A27EE-3B42-31D7-BF26-A5CA171F19C8}|APiSentinel\\APiSentinel.csproj|solutionrelative:apisentinel\\apisentinel.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{066A27EE-3B42-31D7-BF26-A5CA171F19C8}|APiSentinel\\APiSentinel.csproj|d:\\apisentinel\\apisentinel\\apisentinel\\apisentinel.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{066A27EE-3B42-31D7-BF26-A5CA171F19C8}|APiSentinel\\APiSentinel.csproj|solutionrelative:apisentinel\\apisentinel.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AppEnvironment.cs",
+              "DocumentMoniker": "D:\\ApiSentinel\\APiSentinel\\APiSentinel\\Models\\AppEnvironment.cs",
+              "RelativeDocumentMoniker": "APiSentinel\\Models\\AppEnvironment.cs",
+              "ToolTip": "D:\\ApiSentinel\\APiSentinel\\APiSentinel\\Models\\AppEnvironment.cs",
+              "RelativeToolTip": "APiSentinel\\Models\\AppEnvironment.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAYwAwAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T09:19:36.331Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Api.cs",
+              "DocumentMoniker": "D:\\ApiSentinel\\APiSentinel\\APiSentinel\\Models\\Api.cs",
+              "RelativeDocumentMoniker": "APiSentinel\\Models\\Api.cs",
+              "ToolTip": "D:\\ApiSentinel\\APiSentinel\\APiSentinel\\Models\\Api.cs",
+              "RelativeToolTip": "APiSentinel\\Models\\Api.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T09:02:12.016Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ApiMonitoringContext.cs",
+              "DocumentMoniker": "D:\\ApiSentinel\\APiSentinel\\APiSentinel\\Data\\ApiMonitoringContext.cs",
+              "RelativeDocumentMoniker": "APiSentinel\\Data\\ApiMonitoringContext.cs",
+              "ToolTip": "D:\\ApiSentinel\\APiSentinel\\APiSentinel\\Data\\ApiMonitoringContext.cs",
+              "RelativeToolTip": "APiSentinel\\Data\\ApiMonitoringContext.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAuwBsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T10:14:09.782Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "APiSentinel",
+              "DocumentMoniker": "D:\\ApiSentinel\\APiSentinel\\APiSentinel\\APiSentinel.csproj",
+              "RelativeDocumentMoniker": "APiSentinel\\APiSentinel.csproj",
+              "ToolTip": "D:\\ApiSentinel\\APiSentinel\\APiSentinel\\APiSentinel.csproj",
+              "RelativeToolTip": "APiSentinel\\APiSentinel.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-01T10:01:46.751Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "APiSentinel.csproj",
+              "DocumentMoniker": "D:\\ApiSentinel\\APiSentinel\\APiSentinel\\APiSentinel.csproj",
+              "RelativeDocumentMoniker": "APiSentinel\\APiSentinel.csproj",
+              "ToolTip": "D:\\ApiSentinel\\APiSentinel\\APiSentinel\\APiSentinel.csproj",
+              "RelativeToolTip": "APiSentinel\\APiSentinel.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-01T09:45:17.158Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\ApiSentinel\\APiSentinel\\APiSentinel\\appsettings.json",
+              "RelativeDocumentMoniker": "APiSentinel\\appsettings.json",
+              "ToolTip": "D:\\ApiSentinel\\APiSentinel\\APiSentinel\\appsettings.json",
+              "RelativeToolTip": "APiSentinel\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAABPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-01T09:27:29.921Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
