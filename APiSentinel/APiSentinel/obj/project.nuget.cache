@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "yuHfWK6r+Jk=",
+  "dgSpecHash": "q0VPYnbFbr0=",
   "success": true,
-  "projectFilePath": "D:\\ApiSentinel\\APiSentinel\\APiSentinel\\APiSentinel.csproj",
+  "projectFilePath": "D:\\API-Sentinel\\APiSentinel\\APiSentinel\\APiSentinel.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Anas\\.nuget\\packages\\azure.core\\1.50.0\\azure.core.1.50.0.nupkg.sha512",
     "C:\\Users\\Anas\\.nuget\\packages\\azure.identity\\1.17.1\\azure.identity.1.17.1.nupkg.sha512",

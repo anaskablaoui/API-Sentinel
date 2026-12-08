@@ -1,3 +1,4 @@
+using APiSentinel.Data;
 using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("ApiMonitoringContext") ?? throw new InvalidOperationException("Connection string 'ApiMonitoringContext' not found.");
