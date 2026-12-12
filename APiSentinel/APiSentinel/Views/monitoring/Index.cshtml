@@ -1,0 +1,317 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoring — API Sentinel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="../css/layout.css" rel="stylesheet">
+  <link href="../css/components.css" rel="stylesheet">
+</head>
+<body data-nav="monitoring" data-page-title="Uptime Monitoring" data-breadcrumb="Operations">
+  <div class="app-shell" data-app-shell>
+    <aside class="app-sidebar" id="appSidebar"></aside>
+
+    <div class="app-main">
+      <header class="app-topbar" id="appTopbar"></header>
+
+      <main class="app-content">
+        <div class="page-header-bar">
+          <div>
+            <h2>Synthetic API Monitors</h2>
+            <p>Continuous uptime probes, regional latency tracking, and SLA alerting.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#createMonitorModal">
+            <i class="bi bi-plus-lg me-1"></i>Create Monitor
+          </button>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Active Monitors</span><span class="kpi-icon"><i class="bi bi-broadcast"></i></span></div>
+              <div class="kpi-value" id="monActiveCount">4</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Global Uptime (24h)</span><span class="kpi-icon"><i class="bi bi-shield-check"></i></span></div>
+              <div class="kpi-value text-royal">99.62%</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Degraded Endpoints</span><span class="kpi-icon kpi-icon-warning"><i class="bi bi-exclamation-triangle"></i></span></div>
+              <div class="kpi-value" id="monDegradedCount">1</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Avg Global Latency</span><span class="kpi-icon"><i class="bi bi-speedometer"></i></span></div>
+              <div class="kpi-value font-mono" id="monAvgLatency">204 ms</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="as-card mb-4">
+          <div class="as-card-header">
+            <div>
+              <h3 class="as-card-title">24-Hour Global Latency Trend (ms)</h3>
+              <p class="as-card-subtitle">Average response latency across US-East, EU-West, and US-West probe regions</p>
+            </div>
+          </div>
+          <div class="as-card-body">
+            <div style="height: 230px;">
+              <canvas id="monitorLatencyChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="as-card">
+          <div class="as-card-header">
+            <h3 class="as-card-title">Configured Monitors</h3>
+          </div>
+          <div class="as-table-wrap">
+            <table class="as-table">
+              <thead>
+                <tr>
+                  <th>Monitor</th>
+                  <th>Endpoint</th>
+                  <th>Interval</th>
+                  <th>Region</th>
+                  <th>Last 12 Checks</th>
+                  <th>Uptime (7d)</th>
+                  <th>Latency</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="monitorsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <span>API Sentinel &mdash; Uptime Monitoring</span>
+        <span>Standalone Frontend Prototype</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Create Monitor Modal -->
+  <div class="modal fade" id="createMonitorModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="createMonitorForm">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">New Synthetic Monitor</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="monNameInput" class="form-label">Monitor Name</label>
+              <input type="text" class="form-control" id="monNameInput" placeholder="e.g. Payments Refund Health" required>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-4">
+                <label for="monMethodInput" class="form-label">Method</label>
+                <select class="form-select font-mono" id="monMethodInput">
+                  <option>GET</option>
+                  <option>POST</option>
+                  <option>HEAD</option>
+                </select>
+              </div>
+              <div class="col-8">
+                <label for="monUrlInput" class="form-label">Target URL</label>
+                <input type="url" class="form-control font-mono" id="monUrlInput" placeholder="https://api.fincore.io/health" required>
+              </div>
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label for="monIntervalInput" class="form-label">Check Interval</label>
+                <select class="form-select" id="monIntervalInput">
+                  <option>1 min</option>
+                  <option>5 min</option>
+                  <option>15 min</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label for="monRegionInput" class="form-label">Probe Region</label>
+                <select class="form-select" id="monRegionInput">
+                  <option>US-East</option>
+                  <option>EU-West</option>
+                  <option>US-West</option>
+                  <option>AP-South</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-royal btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm">Save Monitor</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script>
+    (function () {
+      const monModal = new bootstrap.Modal(document.getElementById('createMonitorModal'));
+
+      function renderMonitors() {
+        const store = ApiSentinel.getStore();
+        const monitors = store.monitors;
+
+        document.getElementById('monActiveCount').textContent = monitors.filter((m) => m.active).length;
+        document.getElementById('monDegradedCount').textContent = monitors.filter((m) => m.status === 'degraded').length;
+        const avgLat = monitors.length ? Math.round(monitors.reduce((s, m) => s + m.latencyMs, 0) / monitors.length) : 0;
+        document.getElementById('monAvgLatency').textContent = avgLat + ' ms';
+
+        const tbody = document.getElementById('monitorsTableBody');
+        tbody.innerHTML = monitors.map((m) => {
+          const bars = m.history.map((v) =>
+            `<span class="uptime-bar ${v === 0 ? 'err' : v === 2 ? 'warn' : ''}"></span>`
+          ).join('');
+
+          return `
+            <tr>
+              <td>
+                <div class="fw-semibold">${ApiSentinel.escapeHtml(m.name)}</div>
+                <div class="text-secondary-as" style="font-size:0.74rem;">${ApiSentinel.escapeHtml(m.project)}</div>
+              </td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  ${ApiSentinel.methodBadge(m.method)}
+                  <code class="small text-dark text-truncate" style="max-width: 220px;">${ApiSentinel.escapeHtml(m.url)}</code>
+                </div>
+              </td>
+              <td class="small">${ApiSentinel.escapeHtml(m.interval)}</td>
+              <td class="small">${ApiSentinel.escapeHtml(m.region)}</td>
+              <td><div class="uptime-bars">${bars}</div></td>
+              <td class="fw-semibold small">${ApiSentinel.escapeHtml(m.uptime7d)}</td>
+              <td class="font-mono small">${m.latencyMs} ms</td>
+              <td>${ApiSentinel.statusPill(m.active ? m.status : 'paused')}</td>
+              <td class="text-end text-nowrap">
+                <button type="button" class="btn btn-sm btn-outline-royal me-1 probe-now-btn" data-id="${ApiSentinel.escapeHtml(m.id)}">
+                  <i class="bi bi-play-fill"></i> Probe
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-royal toggle-mon-btn" data-id="${ApiSentinel.escapeHtml(m.id)}">
+                  ${m.active ? 'Pause' : 'Resume'}
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('.probe-now-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const s = ApiSentinel.getStore();
+            const mon = s.monitors.find((x) => x.id === btn.dataset.id);
+            if (!mon) return;
+            mon.latencyMs = 70 + Math.floor(Math.random() * 110);
+            mon.status = 'operational';
+            mon.history.shift();
+            mon.history.push(1);
+            ApiSentinel.saveStore(s);
+            renderMonitors();
+            ApiSentinel.showToast(`Probe passed for ${mon.name} (${mon.latencyMs} ms)`, 'success');
+          });
+        });
+
+        tbody.querySelectorAll('.toggle-mon-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const s = ApiSentinel.getStore();
+            const mon = s.monitors.find((x) => x.id === btn.dataset.id);
+            if (!mon) return;
+            mon.active = !mon.active;
+            ApiSentinel.saveStore(s);
+            renderMonitors();
+            ApiSentinel.showToast(`${mon.name} ${mon.active ? 'resumed' : 'paused'}.`, 'info');
+          });
+        });
+      }
+
+      function renderLatencyChart() {
+        const canvas = document.getElementById('monitorLatencyChart');
+        if (!canvas || typeof Chart === 'undefined') return;
+        new Chart(canvas.getContext('2d'), {
+          type: 'line',
+          data: {
+            labels: ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00'],
+            datasets: [
+              {
+                label: 'US-East (ms)',
+                data: [108, 112, 105, 118, 125, 114, 109, 104],
+                borderColor: '#1F6B50',
+                backgroundColor: 'rgba(31, 107, 80, 0.08)',
+                fill: true,
+                tension: 0.35
+              },
+              {
+                label: 'EU-West (ms)',
+                data: [135, 140, 128, 145, 152, 139, 132, 129],
+                borderColor: '#36A879',
+                tension: 0.35
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { grid: { display: false } },
+              y: { beginAtZero: true, grid: { color: '#EEF2EF' } }
+            }
+          }
+        });
+      }
+
+      document.getElementById('createMonitorForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const store = ApiSentinel.getStore();
+        store.monitors.unshift({
+          id: 'mon-' + Date.now(),
+          name: document.getElementById('monNameInput').value.trim(),
+          project: 'Custom Monitor',
+          method: document.getElementById('monMethodInput').value,
+          url: document.getElementById('monUrlInput').value.trim(),
+          interval: document.getElementById('monIntervalInput').value,
+          region: document.getElementById('monRegionInput').value,
+          uptime24h: '100.0%',
+          uptime7d: '100.0%',
+          latencyMs: 92,
+          status: 'operational',
+          active: true,
+          history: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        });
+        ApiSentinel.saveStore(store);
+        monModal.hide();
+        e.target.reset();
+        renderMonitors();
+        ApiSentinel.showToast('Monitor created and scheduled.', 'success');
+      });
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderMonitors();
+        renderLatencyChart();
+      });
+    })();
+  </script>
+</body>
+</html>

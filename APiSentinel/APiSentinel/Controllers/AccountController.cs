@@ -7,6 +7,8 @@ namespace APiSentinel.Controllers;
 
 public sealed class AccountController(ApiMonitoringContext context) : Controller
 {
+    [HttpGet] public IActionResult Index() => View();
+
     [HttpGet] public IActionResult Login() => View();
     [HttpGet] public IActionResult Register() => View();
 

@@ -1,0 +1,154 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Results — API Sentinel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="~/css/style.css" rel="stylesheet">
+    <link href="~/css/layout.css" rel="stylesheet">
+    <link href="~/css/components.css" rel="stylesheet">
+</head>
+<body data-nav="test-results" data-page-title="Test Results" data-breadcrumb="Testing &amp; Specs">
+    <div class="app-shell" data-app-shell>
+        <aside class="app-sidebar" id="appSidebar"></aside>
+
+        <div class="app-main">
+            <header class="app-topbar" id="appTopbar"></header>
+
+            <main class="app-content">
+                <div class="page-header-bar">
+                    <div>
+                        <h2>Test Execution Report <span class="font-mono text-royal fs-6" id="reportRunId">run-9401</span></h2>
+                        <p id="reportMetaSub">Detailed assertion breakdown, HTTP timings, and payload verification.</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="test-history.html" class="btn btn-sm btn-outline-royal">All Runs</a>
+                        <a href="api-testing.html" class="btn btn-sm btn-primary"><i class="bi bi-arrow-repeat me-1"></i>Re-run in Workbench</a>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="kpi-card">
+                            <div class="kpi-label"><span>Outcome</span><span class="kpi-icon"><i class="bi bi-check2-circle"></i></span></div>
+                            <div id="resOutcomePill" class="mt-1"></div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="kpi-card">
+                            <div class="kpi-label"><span>HTTP Status</span><span class="kpi-icon"><i class="bi bi-hdd-network"></i></span></div>
+                            <div class="kpi-value font-mono" id="resHttpStatus">201</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="kpi-card">
+                            <div class="kpi-label"><span>Response Time</span><span class="kpi-icon"><i class="bi bi-stopwatch"></i></span></div>
+                            <div class="kpi-value font-mono" id="resLatency">142 ms</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="kpi-card">
+                            <div class="kpi-label"><span>Assertions</span><span class="kpi-icon"><i class="bi bi-list-check"></i></span></div>
+                            <div class="kpi-value" id="resAssertionsCount">4 / 4</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-lg-6">
+                        <div class="as-card h-100">
+                            <div class="as-card-header">
+                                <h3 class="as-card-title">Assertion Checks</h3>
+                            </div>
+                            <div class="as-card-body" id="assertionChecklist"></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="as-card h-100">
+                            <div class="as-card-header">
+                                <h3 class="as-card-title">Captured Response Snapshot</h3>
+                            </div>
+                            <div class="as-card-body">
+                                <pre class="code-viewer" id="capturedResponseJson"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="app-footer">
+                <span>API Sentinel &mdash; Test Results</span>
+                <span>Standalone Frontend Prototype</span>
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/main.js"></script>
+    <script src="~/js/navigation.js"></script>
+    <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const store = ApiSentinel.getStore();
+                const runId = ApiSentinel.getQueryParam('run') || store.executions[0]?.id;
+                const run = store.executions.find((r) => r.id === runId) || store.executions[0];
+                if (!run) return;
+
+                document.getElementById('reportRunId').textContent = run.id;
+                document.getElementById('reportMetaSub').textContent = `${run.apiName} (${run.projectName}) • ${run.method} ${run.endpoint} • ${run.executedAt}`;
+                document.getElementById('resOutcomePill').innerHTML = ApiSentinel.statusPill(run.status);
+                document.getElementById('resHttpStatus').textContent = run.httpStatus;
+                document.getElementById('resLatency').textContent = run.latencyMs + ' ms';
+                document.getElementById('resAssertionsCount').textContent = `${run.assertionsPassed} / ${run.assertionsTotal}`;
+
+                const isPass = run.status === 'passed';
+                const checks = [
+                    { label: `Status code is ${isPass ? '2xx Success' : 'expected 200 (received ' + run.httpStatus + ')'}`, pass: isPass },
+                    { label: `Response latency under 500 ms threshold (${run.latencyMs} ms)`, pass: run.latencyMs < 500 },
+                    { label: 'JSON schema conforms to OpenAPI contract', pass: true },
+                    { label: 'Content-Type header matches application/json', pass: true }
+                ];
+
+                document.getElementById('assertionChecklist').innerHTML = checks.map((c) => `
+                    <div class="d-flex align-items-center justify-content-between p-3 border rounded mb-2">
+                      <div class="d-flex align-items-center gap-2">
+                        <i class="bi ${c.pass ? 'bi-check-circle-fill text-accent' : 'bi-x-circle-fill text-danger'} fs-5"></i>
+                        <span class="small fw-medium">${ApiSentinel.escapeHtml(c.label)}</span>
+                      </div>
+                      <span class="status-pill ${c.pass ? 'status-passed' : 'status-failed'}">${c.pass ? 'Pass' : 'Fail'}</span>
+                    </div>
+                  `).join('');
+
+                const sampleSnapshot = isPass
+                    ? {
+                        run_id: run.id,
+                        endpoint: run.endpoint,
+                        status: 'succeeded',
+                        environment: run.environment,
+                        latency_ms: run.latencyMs,
+                        verified_at: run.executedAt
+                    }
+                    : {
+                        run_id: run.id,
+                        endpoint: run.endpoint,
+                        error: {
+                            http_status: run.httpStatus,
+                            code: 'ASSERTION_FAILURE',
+                            message: 'Upstream returned non-2xx status or exceeded latency budget.'
+                        }
+                    };
+
+                document.getElementById('capturedResponseJson').innerHTML = ApiSentinel.syntaxHighlightJson(sampleSnapshot);
+            });
+    </script>
+</body>
+</html>

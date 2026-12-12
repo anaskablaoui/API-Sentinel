@@ -1,0 +1,446 @@
+/* ==========================================================================
+   API Sentinel — Reusable UI Components (Cards, Tables, Badges, Workbench)
+   ========================================================================== */
+
+/* Surface Cards */
+.as-card {
+  background-color: var(--as-white);
+  border: 1px solid var(--as-border);
+  border-radius: var(--as-radius-md);
+  box-shadow: var(--as-shadow-xs);
+}
+
+.as-card-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--as-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.as-card-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--as-text-primary);
+  margin: 0;
+}
+
+.as-card-subtitle {
+  font-size: 0.78rem;
+  color: var(--as-text-secondary);
+  margin: 0;
+}
+
+.as-card-body {
+  padding: 1.25rem;
+}
+
+/* KPI Stat Cards */
+.kpi-card {
+  background-color: var(--as-white);
+  border: 1px solid var(--as-border);
+  border-radius: var(--as-radius-md);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--as-shadow-xs);
+  height: 100%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kpi-card:hover {
+  border-color: var(--as-border-strong);
+  box-shadow: var(--as-shadow-sm);
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--as-text-secondary);
+  margin-bottom: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpi-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-color: var(--as-light-green);
+  color: var(--as-royal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.kpi-icon.kpi-icon-error {
+  background-color: var(--as-error-bg);
+  color: var(--as-error);
+}
+
+.kpi-icon.kpi-icon-warning {
+  background-color: var(--as-warning-bg);
+  color: var(--as-warning);
+}
+
+.kpi-value {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--as-text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.kpi-trend {
+  margin-top: 0.45rem;
+  font-size: 0.75rem;
+  color: var(--as-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.kpi-trend-up {
+  color: var(--as-accent);
+  font-weight: 600;
+}
+
+.kpi-trend-down {
+  color: var(--as-error);
+  font-weight: 600;
+}
+
+/* Professional SaaS Tables */
+.as-table-wrap {
+  overflow-x: auto;
+}
+
+.as-table {
+  width: 100%;
+  margin-bottom: 0;
+  border-collapse: collapse;
+}
+
+.as-table thead th {
+  background-color: #F9FBFA;
+  color: var(--as-text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--as-border);
+  white-space: nowrap;
+}
+
+.as-table tbody td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--as-border);
+  vertical-align: middle;
+  font-size: 0.85rem;
+  color: var(--as-text-primary);
+}
+
+.as-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.as-table tbody tr:hover {
+  background-color: #FAFCFB;
+}
+
+/* HTTP Method Badges */
+.method-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  padding: 0.2rem 0.5rem;
+  border-radius: 5px;
+  font-family: var(--as-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.method-GET {
+  background-color: #EAF5EF;
+  color: #1F6B50;
+  border: 1px solid #C6E6D5;
+}
+
+.method-POST {
+  background-color: #EAF4F8;
+  color: #1E6482;
+  border: 1px solid #C3E0EC;
+}
+
+.method-PUT {
+  background-color: #FDF5E6;
+  color: #B47314;
+  border: 1px solid #F4DCB2;
+}
+
+.method-PATCH {
+  background-color: #F3EFFB;
+  color: #653F9E;
+  border: 1px solid #DFD3F4;
+}
+
+.method-DELETE {
+  background-color: #FDECEC;
+  color: #C23B3B;
+  border: 1px solid #F6CACA;
+}
+
+.method-HEAD,
+.method-OPTIONS {
+  background-color: #F0F3F1;
+  color: #52615A;
+  border: 1px solid #D9E1DD;
+}
+
+/* Status Pills */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 99px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.status-success,
+.status-operational,
+.status-passed {
+  background-color: var(--as-success-bg);
+  color: #1B684B;
+}
+
+.status-warning,
+.status-degraded {
+  background-color: var(--as-warning-bg);
+  color: #A86D14;
+}
+
+.status-error,
+.status-failed,
+.status-outage {
+  background-color: var(--as-error-bg);
+  color: #B63838;
+}
+
+.status-neutral,
+.status-paused {
+  background-color: #EFF3F1;
+  color: var(--as-text-secondary);
+}
+
+/* Tabs */
+.as-tabs {
+  border-bottom: 1px solid var(--as-border);
+  gap: 0.25rem;
+}
+
+.as-tabs .nav-link {
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--as-text-secondary);
+  font-size: 0.83rem;
+  font-weight: 500;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0;
+  background: transparent;
+}
+
+.as-tabs .nav-link:hover {
+  color: var(--as-text-primary);
+}
+
+.as-tabs .nav-link.active {
+  color: var(--as-royal);
+  border-bottom-color: var(--as-royal);
+  font-weight: 600;
+  background: transparent;
+}
+
+/* API Testing Workbench */
+.workbench-url-bar {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+  background-color: var(--as-white);
+  border: 1px solid var(--as-border);
+  border-radius: var(--as-radius-md);
+  padding: 0.5rem;
+  box-shadow: var(--as-shadow-xs);
+}
+
+.workbench-method-select {
+  width: 130px;
+  flex-shrink: 0;
+  font-family: var(--as-font-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.workbench-url-input {
+  flex: 1;
+  font-family: var(--as-font-mono);
+  font-size: 0.84rem;
+}
+
+.kv-table input {
+  font-family: var(--as-font-mono);
+  font-size: 0.8rem;
+}
+
+/* Code & JSON Response Viewer */
+.code-viewer {
+  background-color: #13221D;
+  color: #E7F2ED;
+  border-radius: var(--as-radius-sm);
+  padding: 1rem;
+  font-family: var(--as-font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  max-height: 460px;
+  margin: 0;
+  white-space: pre;
+}
+
+.code-viewer.wrap-lines {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.json-key { color: #8DE5BF; }
+.json-string { color: #F5D08A; }
+.json-number { color: #7CC7F8; }
+.json-boolean { color: #F09494; }
+.json-null { color: #A6B8B0; font-style: italic; }
+
+/* Auth Pages */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  background-color: var(--as-bg);
+}
+
+.auth-brand-panel {
+  width: 44%;
+  background-color: var(--as-dark-royal);
+  color: var(--as-white);
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.auth-form-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--as-white);
+  border: 1px solid var(--as-border);
+  border-radius: var(--as-radius-lg);
+  padding: 2.25rem;
+  box-shadow: var(--as-shadow-sm);
+}
+
+@media (max-width: 991.98px) {
+  .auth-brand-panel {
+    display: none;
+  }
+}
+
+/* Page Header Toolbar */
+.page-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.page-header-bar h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--as-text-primary);
+}
+
+.page-header-bar p {
+  margin: 0.15rem 0 0;
+  font-size: 0.84rem;
+  color: var(--as-text-secondary);
+}
+
+/* Toast Notification */
+.as-toast-container {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 1080;
+}
+
+/* Empty State & Dropzone */
+.dropzone-box {
+  border: 2px dashed var(--as-border-strong);
+  border-radius: var(--as-radius-md);
+  background-color: var(--as-bg);
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dropzone-box:hover,
+.dropzone-box.drag-over {
+  border-color: var(--as-accent);
+  background-color: var(--as-light-green-subtle);
+}
+
+/* Sparkline Uptime Bars */
+.uptime-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.uptime-bar {
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background-color: var(--as-accent);
+}
+
+.uptime-bar.warn {
+  background-color: var(--as-warning);
+}
+
+.uptime-bar.err {
+  background-color: var(--as-error);
+}
