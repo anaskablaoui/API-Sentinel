@@ -516,7 +516,6 @@ D:\API-Sentinel\APiSentinel\APiSentinel\bin\Debug\net10.0\System.Composition.Typ
 D:\API-Sentinel\APiSentinel\APiSentinel\bin\Debug\net10.0\System.Configuration.ConfigurationManager.dll
 D:\API-Sentinel\APiSentinel\APiSentinel\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
 D:\API-Sentinel\APiSentinel\APiSentinel\bin\Debug\net10.0\System.Memory.Data.dll
-D:\API-Sentinel\APiSentinel\APiSentinel\bin\Debug\net10.0\System.Security.Cryptography.Pkcs.dll
 D:\API-Sentinel\APiSentinel\APiSentinel\bin\Debug\net10.0\System.Security.Cryptography.ProtectedData.dll
 D:\API-Sentinel\APiSentinel\APiSentinel\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.resources.dll
 D:\API-Sentinel\APiSentinel\APiSentinel\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.resources.dll
@@ -607,7 +606,6 @@ D:\API-Sentinel\APiSentinel\APiSentinel\bin\Debug\net10.0\runtimes\osx-x64\nativ
 D:\API-Sentinel\APiSentinel\APiSentinel\bin\Debug\net10.0\runtimes\win-arm64\native\msalruntime_arm64.dll
 D:\API-Sentinel\APiSentinel\APiSentinel\bin\Debug\net10.0\runtimes\win-x64\native\msalruntime.dll
 D:\API-Sentinel\APiSentinel\APiSentinel\bin\Debug\net10.0\runtimes\win-x86\native\msalruntime_x86.dll
-D:\API-Sentinel\APiSentinel\APiSentinel\bin\Debug\net10.0\runtimes\win\lib\net10.0\System.Security.Cryptography.Pkcs.dll
 D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\APiSentinel.csproj.AssemblyReference.cache
 D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\rpswa.dswa.cache.json
 D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\APiSentinel.GeneratedMSBuildEditorConfig.editorconfig
@@ -708,3 +706,16 @@ D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\APiSentinel.pdb
 D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\APiSentinel.genruntimeconfig.cache
 D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\ref\APiSentinel.dll
 D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\compressed\38asvphxi8-{0}-j2nlnjad5e-j2nlnjad5e.gz
+D:\API-Sentinel\APiSentinel\APiSentinel\bin\Debug\net10.0\APiSentinel.runtimeconfig.dev.json
+D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\HotReload\browser-tools-key.public.json
+D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\HotReload\browser-tools-key.private.json
+D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\jsmodules\jsmodules.build.manifest.json
+D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\scopedcss\scopedcss.cache
+D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\compressed\0mh9ufi9tp-{0}-rjdcloqhyr-rjdcloqhyr.gz
+D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\compressed\wo43a67dw6-{0}-4k6908xqx2-4k6908xqx2.gz
+D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\compressed\mydzq3s7xe-{0}-j1ysqm8v3j-j1ysqm8v3j.gz
+D:\API-Sentinel\APiSentinel\APiSentinel\obj\Debug\net10.0\compressed\0gm237hctk-{0}-s4lgjzma9z-s4lgjzma9z.gz
+D:\API-Sentinel\APiSentinel\APiSentinel\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll

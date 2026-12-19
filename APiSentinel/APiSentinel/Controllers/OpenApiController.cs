@@ -8,7 +8,7 @@ namespace APiSentinel.Controllers;
 
 public sealed class OpenApiController(ApiMonitoringContext context, IOpenApiImportService? importService = null) : OrganizationScopedController
 {
-    public IActionResult Index() => TryGetOrganizationId(out _) ? View() : TenantConfigurationMissing();
+    public IActionResult Index() => TryGetOrganizationId(out _) ? View("~/Views/OpenApi/import.cshtml") : TenantConfigurationMissing();
 
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Import(int apiId, IFormFile? specification, string? url, CancellationToken cancellationToken)
@@ -23,7 +23,7 @@ public sealed class OpenApiController(ApiMonitoringContext context, IOpenApiImpo
             endpoints = await importService.ImportAsync(stream, cancellationToken);
         }
         else if (Uri.TryCreate(url, UriKind.Absolute, out var specificationUrl)) endpoints = await importService.ImportFromUrlAsync(specificationUrl, cancellationToken);
-        else { ModelState.AddModelError(string.Empty, "Provide an OpenAPI file or absolute URL."); return View("Index"); }
+        else { ModelState.AddModelError(string.Empty, "Provide an OpenAPI file or absolute URL."); return View("~/Views/OpenApi/import.cshtml"); }
         foreach (var endpoint in endpoints) context.Apiendpoints.Add(new Models.Apiendpoint { ApiId = apiId, Path = endpoint.Path, Method = endpoint.Method });
         await context.SaveChangesAsync(cancellationToken);
         return RedirectToAction(nameof(Endpoints), new { apiId });

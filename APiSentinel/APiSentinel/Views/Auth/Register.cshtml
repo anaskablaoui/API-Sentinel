@@ -1,0 +1,212 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model APiSentinel.ViewModels.RegisterViewModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Create Account — API Sentinel";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link href="@Url.Content("~/css/style.css")" rel="stylesheet">
+    <link href="@Url.Content("~/css/components.css")" rel="stylesheet">
+</head>
+
+<body>
+<div class="auth-wrapper">
+
+    <aside class="auth-brand-panel">
+        <div>
+            <a asp-controller="Home" asp-action="Index"
+               class="d-inline-flex align-items-center gap-2 text-white fw-bold fs-5 text-decoration-none">
+                <img src="~/assets/images/logo.svg" alt="API Sentinel" width="36" height="36">
+                <span>API Sentinel</span>
+            </a>
+        </div>
+
+        <div>
+            <span class="badge rounded-pill px-3 py-2 mb-3"
+                  style="background-color: rgba(54, 168, 121, 0.2); color: #8DE5BF;">
+                Start Free Workspace
+            </span>
+
+            <h2 class="fw-bold mb-3">
+                Centralize API specs, tests, and real-time uptime checks.
+            </h2>
+
+            <p class="text-white-50 mb-4">
+                Set up your team workspace in seconds. Import OpenAPI definitions,
+                configure environment secrets, and share test reports.
+            </p>
+
+            <div class="p-3 rounded-3"
+                 style="background-color: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">
+                <div class="small fw-semibold mb-1 text-white">
+                    "API Sentinel cut our regression triage time in half."
+                </div>
+                <div class="small text-white-50">
+                    — Platform Engineering Team, FinCore Cloud
+                </div>
+            </div>
+        </div>
+
+        <div class="small text-white-50">
+            &copy; 2026 API Sentinel.
+        </div>
+    </aside>
+
+    <main class="auth-form-panel">
+        <div class="auth-card">
+
+            <div class="d-lg-none mb-3 text-center">
+                <img src="~/assets/images/logo.svg" alt="API Sentinel" width="32" height="32">
+                <span class="text-dark fw-bold fs-5">API Sentinel</span>
+            </div>
+
+            <h1 class="h4 fw-bold mb-1">Create your account</h1>
+            <p class="text-secondary-as small mb-4">
+                Provision your API Sentinel workspace
+            </p>
+
+            <form asp-controller="Auth"
+                  asp-action="Register"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger small mb-3"></div>
+
+                <div class="row g-2 mb-3">
+
+                    <div class="col-sm-6">
+                        <label asp-for="FullName" class="form-label">Full Name</label>
+
+                        <input asp-for="FullName"
+                               class="form-control"
+                               placeholder="Elena Vance">
+
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label asp-for="OrganizationName" class="form-label">Workspace Name</label>
+
+                        <input asp-for="OrganizationName"
+                               class="form-control"
+                               placeholder="FinCore Cloud">
+
+                        <span asp-validation-for="OrganizationName" class="text-danger small"></span>
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Work Email</label>
+
+                    <input asp-for="Email"
+                           type="email"
+                           class="form-control"
+                           placeholder="name@company.com">
+
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Password</label>
+
+                    <input asp-for="Password"
+                           type="password"
+                           class="form-control"
+                           id="regPassword"
+                           placeholder="At least 8 characters">
+
+                    <div class="progress mt-2" style="height: 5px;">
+                        <div class="progress-bar bg-success"
+                             id="pwdStrengthBar"
+                             style="width: 0%;">
+                        </div>
+                    </div>
+
+                    <div class="form-text" id="pwdStrengthText">
+                        Use letters, numbers, and symbols.
+                    </div>
+
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label">
+                        Confirm Password
+                    </label>
+
+                    <input asp-for="ConfirmPassword"
+                           type="password"
+                           class="form-control"
+                           placeholder="Re-enter password">
+
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary w-100 py-2 fw-semibold">
+                    Create Workspace
+                </button>
+
+            </form>
+
+            <p class="text-center small text-secondary-as mt-4 mb-0">
+                Already have an account?
+                <a asp-controller="Auth"
+                   asp-action="Login"
+                   class="fw-semibold">
+                    Sign in
+                </a>
+            </p>
+
+        </div>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const pwdInput = document.getElementById('regPassword');
+    const bar = document.getElementById('pwdStrengthBar');
+    const txt = document.getElementById('pwdStrengthText');
+
+    pwdInput.addEventListener('input', () => {
+        const val = pwdInput.value;
+        let score = 0;
+
+        if (val.length >= 8) score += 30;
+        if (/[A-Z]/.test(val)) score += 25;
+        if (/[0-9]/.test(val)) score += 25;
+        if (/[^A-Za-z0-9]/.test(val)) score += 20;
+
+        bar.style.width = score + '%';
+        bar.className = 'progress-bar ' +
+            (score >= 75 ? 'bg-success' :
+             score >= 45 ? 'bg-warning' : 'bg-danger');
+
+        txt.textContent = score >= 75 ? 'Strong password' :
+            score >= 45 ? 'Moderate strength' : 'Weak password';
+    });
+</script>
+
+</body>
+</html>

@@ -1,6 +1,7 @@
 @model IEnumerable<APiSentinel.Models.Project>
 
 @{
+    Layout = null;
     ViewData["Title"] = "Projects";
     ViewData["Nav"] = "projects";
     ViewData["PageTitle"] = "Projects";
@@ -135,8 +136,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/main.js"></script>
     <script src="~/js/navigation.js"></script>
-    @section Scripts {
-            <script>    
+    <script>
             (function () {
                 const modalEl = document.getElementById('projectModal');
                 const projectModal = new bootstrap.Modal(modalEl);
@@ -272,6 +272,5 @@
                 document.addEventListener('DOMContentLoaded', renderProjects);
             })();
     </script>
-    }
 </body>
 </html>

@@ -11,7 +11,8 @@ public sealed class EnvironmentsController(ApiMonitoringContext context) : Organ
     public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
         if (!TryGetOrganizationId(out var organizationId)) return TenantConfigurationMissing();
-        return View(await context.Environments.Where(x => x.Project.OrganizationId == organizationId).Include(x => x.Project).ToListAsync(cancellationToken));
+        var environments = await context.Environments.Where(x => x.Project.OrganizationId == organizationId).Include(x => x.Project).ToListAsync(cancellationToken);
+        return View("~/Views/AppEnvironment/Index.cshtml", environments);
     }
 
     public async Task<IActionResult> Details(int? id, CancellationToken cancellationToken)

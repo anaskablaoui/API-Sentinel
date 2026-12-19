@@ -1,0 +1,163 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model APiSentinel.ViewModels.LoginViewModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Sign In — API Sentinel";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link href="@Url.Content("~/css/style.css")" rel="stylesheet">
+    <link href="@Url.Content("~/css/components.css")" rel="stylesheet">
+</head>
+
+<body>
+<div class="auth-wrapper">
+
+    <aside class="auth-brand-panel">
+        <div>
+            <a asp-controller="Home" asp-action="Index"
+               class="d-inline-flex align-items-center gap-2 text-white fw-bold fs-5 text-decoration-none">
+                <img src="~/assets/images/logo.svg" alt="API Sentinel" width="36" height="36">
+                <span>API Sentinel</span>
+            </a>
+        </div>
+
+        <div>
+            <span class="badge rounded-pill px-3 py-2 mb-3"
+                  style="background-color: rgba(54, 168, 121, 0.2); color: #8DE5BF;">
+                Developer Observability Suite
+            </span>
+
+            <h2 class="fw-bold mb-3">
+                Ship reliable APIs with continuous contract testing.
+            </h2>
+
+            <p class="text-white-50 mb-4">
+                Inspect payloads, run automated regression suites,
+                and monitor latency across production and staging environments.
+            </p>
+
+            <div class="d-flex flex-column gap-2 small text-white-50">
+                <div><i class="bi bi-check2-circle text-accent me-2"></i>Interactive HTTP Request Builder &amp; JSON Viewer</div>
+                <div><i class="bi bi-check2-circle text-accent me-2"></i>OpenAPI 3.0 Specification Importer</div>
+                <div><i class="bi bi-check2-circle text-accent me-2"></i>Multi-Region Uptime &amp; Latency Monitors</div>
+            </div>
+        </div>
+
+        <div class="small text-white-50">
+            &copy; 2026 API Sentinel.
+        </div>
+    </aside>
+
+    <main class="auth-form-panel">
+        <div class="auth-card">
+
+            <div class="d-lg-none mb-3 text-center">
+                <img src="~/assets/images/logo.svg" alt="API Sentinel" width="32" height="32">
+                <span class="text-dark fw-bold fs-5">API Sentinel</span>
+            </div>
+
+            <h1 class="h4 fw-bold mb-1">Welcome back</h1>
+            <p class="text-secondary-as small mb-4">
+                Sign in to your API Sentinel workspace
+            </p>
+
+            <form asp-controller="Auth"
+                  asp-action="Login"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger small mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Work Email</label>
+
+                    <input asp-for="Email"
+                           type="email"
+                           class="form-control"
+                           placeholder="name@company.com">
+
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label asp-for="Password" class="form-label">Password</label>
+                    </div>
+
+                    <div class="input-group">
+                        <input asp-for="Password"
+                               type="password"
+                               class="form-control"
+                               id="loginPassword">
+
+                        <button class="btn btn-outline-secondary border-as"
+                                type="button"
+                                id="toggleLoginPwd"
+                                aria-label="Show password">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary w-100 py-2 fw-semibold mb-3">
+                    Sign In to Workspace
+                </button>
+            </form>
+
+            <p class="text-center small text-secondary-as mt-4 mb-0">
+                Don't have an account?
+                <a asp-controller="Auth"
+                   asp-action="Register"
+                   class="fw-semibold">
+                    Create workspace
+                </a>
+            </p>
+
+        </div>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.getElementById('toggleLoginPwd').addEventListener('click', function () {
+        const inp = document.getElementById('loginPassword');
+        const icon = this.querySelector('i');
+
+        if (inp.type === 'password') {
+            inp.type = 'text';
+            icon.className = 'bi bi-eye-slash';
+        } else {
+            inp.type = 'password';
+            icon.className = 'bi bi-eye';
+        }
+    });
+</script>
+
+</body>
+</html>
+

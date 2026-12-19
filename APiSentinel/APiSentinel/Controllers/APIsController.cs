@@ -11,7 +11,8 @@ public sealed class APIsController(ApiMonitoringContext context) : OrganizationS
     public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
         if (!TryGetOrganizationId(out var organizationId)) return TenantConfigurationMissing();
-        return View(await context.Apis.Where(x => x.OrganizationId == organizationId).Include(x => x.Project).Include(x => x.Apiendpoints).ToListAsync(cancellationToken));
+        var apis = await context.Apis.Where(x => x.OrganizationId == organizationId).Include(x => x.Project).Include(x => x.Apiendpoints).ToListAsync(cancellationToken);
+        return View("~/Views/Api/Index.cshtml", apis);
     }
 
     public async Task<IActionResult> Details(int? id, CancellationToken cancellationToken)
@@ -19,7 +20,7 @@ public sealed class APIsController(ApiMonitoringContext context) : OrganizationS
         if (id is null) return NotFound();
         if (!TryGetOrganizationId(out var organizationId)) return TenantConfigurationMissing();
         var api = await context.Apis.Where(x => x.Id == id && x.OrganizationId == organizationId).Include(x => x.Project).Include(x => x.Apiendpoints).SingleOrDefaultAsync(cancellationToken);
-        return api is null ? NotFound() : View(api);
+        return api is null ? NotFound() : View("~/Views/Api/Details.cshtml", api);
     }
 
     [HttpPost, ValidateAntiForgeryToken]
